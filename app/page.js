@@ -20,7 +20,7 @@ export default function Home() {
         <Quiz />
         <Builds />
         <Lever />
-        <Numbers showSetupNote={process.env.VERCEL_ENV !== "production"} />
+        <Numbers />
         <JournalTeaser />
         <Memory />
         <Reading />

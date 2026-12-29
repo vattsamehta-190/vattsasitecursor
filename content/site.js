@@ -42,6 +42,10 @@ export const moments = [
   { when: "March 2026", text: "69 workout minutes a day, and four flavors of ice cream. Balance." },
   { when: "October 2026", text: "Shut the laptop on a warm evening and biked to dinner." },
   { when: "April 2026", text: "Ate at Kalaya in Philadelphia. Bomb food. Still thinking about it." },
+  {
+    when: "December 2026",
+    text: "Missed 90 on the bench ten days before the meet. Made it when it counted.",
+  },
   { when: "September 2026", text: "Four flights, zero books. The books came along for the ride." },
 ];
 
@@ -58,10 +62,17 @@ export const monthly = {
   ],
 };
 
-// Paste the src from Strava's own embed code, for example:
-// { title: "My week on Strava", src: "https://www.strava.com/athletes/...", height: 160 }
-export const strava = {
-  widgets: [],
+// Strava plus the hand-kept Lift Swim Repeat log, with sessions in both counted once.
+export const training = {
+  since: "September",
+  summary:
+    "31 lifting sessions, 5 swims (about 2.3 miles), 1 yoga class and 1 Pilates class. The watch caught some of them. The rest I wrote down like it's 1995.",
+  months: [
+    { name: "September", workouts: 8 },
+    { name: "October", workouts: 8 },
+    { name: "November", workouts: 16, aside: "meet prep" },
+    { name: "December", workouts: 6, aside: "so far" },
+  ],
 };
 
 export const reading = [

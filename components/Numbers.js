@@ -1,7 +1,7 @@
-import Strava from "@/components/Strava";
+import Training from "@/components/Training";
 import { monthly } from "@/content/site";
 
-export default function Numbers({ showSetupNote }) {
+export default function Numbers() {
   return (
     <section id="numbers" style={{ background: "#DCE4D8" }}>
       <div
@@ -60,7 +60,7 @@ export default function Numbers({ showSetupNote }) {
           </tbody>
         </table>
       </div>
-      <Strava showSetupNote={showSetupNote} />
+      <Training />
     </section>
   );
 }
