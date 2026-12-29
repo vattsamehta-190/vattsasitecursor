@@ -8,14 +8,16 @@ const dmSans = DM_Sans({
 
 const libreBaskerville = Libre_Baskerville({
   weight: ["400", "700"],
+  style: ["normal", "italic"],
   subsets: ["latin"],
   variable: "--font-serif",
 });
 
 export const metadata = {
-  title: "Vattsa Mehta — Consultant, Creator, Podcast Host",
+  metadataBase: new URL("https://vattsabuilds.com"),
+  title: "Vattsa Builds",
   description:
-    "Consultant, creator, and builder. Gals Getting Rich podcast. Based in Manhattan, New York.",
+    "Vattsa Mehta builds things. Some of them are deadlifts. Lifts, projects, and a monthly count from New York.",
 };
 
 export default function RootLayout({ children }) {

@@ -5,3 +5,39 @@
 html {
   scroll-behavior: smooth;
 }
+
+body {
+  background: #fffbf4;
+  color: #1e3a44;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+}
+
+a {
+  text-decoration: underline;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #b84a30;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .lever-arm {
+    transition: none !important;
+  }
+}

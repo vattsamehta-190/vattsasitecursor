@@ -1,0 +1,72 @@
+// Everything that changes month to month lives here.
+
+export const email = "VattsaMehta@gmail.com";
+
+export const lifting = {
+  goal: 495,
+  source: "Best lifts from Lift Off NYC, 2026.",
+  lifts: [
+    { name: "Squat", pounds: 160 },
+    { name: "Bench", pounds: 90 },
+    { name: "Deadlift", pounds: 180 },
+  ],
+};
+
+// "lie" is the position of the false claim, counting from 0.
+export const quizRounds = [
+  {
+    claims: [
+      "I took up adult gymnastics.",
+      "I bench more than I squat.",
+      "I went nine for nine at my lifting meet.",
+    ],
+    lie: 1,
+  },
+  {
+    claims: [
+      "I read ten books in October.",
+      "I journaled on 18 days in October.",
+      "I had one ice cream flavor all October.",
+    ],
+    lie: 0,
+  },
+  {
+    claims: ["I swim on Sundays.", "I own a board game about birds.", "Everdell is my favorite board game."],
+    lie: 2,
+  },
+];
+
+// What comes out of the lever.
+export const moments = [
+  { when: "April 2026", text: "Manager at 10am. Gymnast by 6pm." },
+  { when: "March 2026", text: "69 workout minutes a day, and four flavors of ice cream. Balance." },
+  { when: "October 2026", text: "Shut the laptop on a warm evening and biked to dinner." },
+  { when: "April 2026", text: "Ate at Kalaya in Philadelphia. Bomb food. Still thinking about it." },
+  { when: "September 2026", text: "Four flights, zero books. The books came along for the ride." },
+];
+
+export const monthly = {
+  previousMonth: "Sept",
+  currentMonth: "Oct",
+  caption: "October 2026, next to September.",
+  rows: [
+    { label: "Workout minutes a day", previous: "32", current: "37" },
+    { label: "Steps a day", previous: "7,517", current: "6,565" },
+    { label: "Days journaled", previous: "14", current: "18" },
+    { label: "Books finished", previous: "0", current: "1" },
+    { label: "Ice cream flavors", aside: "a worrying decline", previous: "2", current: "1" },
+  ],
+};
+
+// Paste the src from Strava's own embed code, for example:
+// { title: "My week on Strava", src: "https://www.strava.com/athletes/...", height: 160 }
+export const strava = {
+  widgets: [],
+};
+
+export const reading = [
+  { title: "Super Nintendo", by: "Keza MacDonald", kind: "book" },
+  { title: "They Can't Kill Us Until They Kill Us", by: "Hanif Abdurraqib", kind: "book" },
+  { title: "Freakonomics Radio", by: "Stephen J. Dubner", kind: "podcast" },
+  { title: "Right Answers Mostly", by: "Tess & Claire", kind: "podcast" },
+];
