@@ -50,15 +50,15 @@ export const moments = [
 ];
 
 export const monthly = {
-  previousMonth: "Sept",
-  currentMonth: "Oct",
-  caption: "October 2026, next to September.",
+  previousMonth: "Oct",
+  currentMonth: "Nov",
+  caption: "November 2026, next to October. A dash means I'm still counting.",
   rows: [
-    { label: "Workout minutes a day", previous: "32", current: "37" },
-    { label: "Steps a day", previous: "7,517", current: "6,565" },
-    { label: "Days journaled", previous: "14", current: "18" },
-    { label: "Books finished", previous: "0", current: "1" },
-    { label: "Ice cream flavors", aside: "a worrying decline", previous: "2", current: "1" },
+    { label: "Workout minutes a day", previous: "37", current: "28" },
+    { label: "Steps a day", previous: "6,565", current: "6,170" },
+    { label: "Days journaled", previous: "18", current: "–" },
+    { label: "Books finished", previous: "1", current: "–" },
+    { label: "Ice cream flavors", aside: "under investigation", previous: "1", current: "–" },
   ],
 };
 
