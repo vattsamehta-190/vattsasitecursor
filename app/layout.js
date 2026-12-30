@@ -15,9 +15,8 @@ const libreBaskerville = Libre_Baskerville({
 
 export const metadata = {
   metadataBase: new URL("https://vattsabuilds.com"),
-  title: "Vattsa Builds",
-  description:
-    "Vattsa Mehta builds things. Some of them are deadlifts. Lifts, projects, and a monthly count from New York.",
+  title: "Vattsa Mehta — Consultant, Creator, Podcast Host",
+  description: "Consultant, creator, and builder. Gals Getting Rich podcast. Based in Manhattan, New York.",
 };
 
 export default function RootLayout({ children }) {

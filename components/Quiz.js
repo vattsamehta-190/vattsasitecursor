@@ -14,7 +14,7 @@ export default function Quiz() {
   const claims = texts.map((text, i) => ({
     text,
     light: !answered ? "transparent" : i === lie ? "#C62F1D" : "#FFFFFF",
-    verdict: !answered ? "Red light this one" : i === lie ? "No lift. That was the lie." : "Good lift. True.",
+    verdict: !answered ? "This is the lie" : i === lie ? "That was the lie." : "True.",
     pick: () => {
       if (answered) return;
       setPicked(i);
@@ -23,7 +23,7 @@ export default function Quiz() {
   }));
   const quizLine = !answered
     ? `Round ${round + 1} of ${quizRounds.length}`
-    : `${picked === lie ? "Good call, judge." : "Got you."} ${score} right so far.`;
+    : `${picked === lie ? "Got it." : "Not that one."} ${score} right so far.`;
   const nextLabel = isLast ? "Start over" : "Next round";
   const nextRound = () => {
     setPicked(null);
@@ -43,10 +43,10 @@ export default function Quiz() {
             lineHeight: "1.2",
           }}
         >
-          Two good lifts, one no-lift
+          Two truths and a lie
         </h2>
         <p style={{ margin: "0 0 32px", maxWidth: "34em" }}>
-          You&apos;re the judge. Two of these are true. Give the red light to the lie.
+          Two of these are true. Pick the one that isn&apos;t.
         </p>
         <div
           style={{

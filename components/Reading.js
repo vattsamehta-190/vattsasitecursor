@@ -5,15 +5,18 @@ export default function Reading() {
     <section style={{ maxWidth: "1120px", margin: "0 auto", padding: "96px 24px" }}>
       <h2
         style={{
-          margin: "0 0 24px",
+          margin: "0 0 8px",
           fontFamily: "var(--font-serif), serif",
           fontWeight: "700",
           fontSize: "28px",
           lineHeight: "1.3",
         }}
       >
-        Currently in my ears and on my nightstand
+        The Bookshelf
       </h2>
+      <p style={{ margin: "0 0 28px", maxWidth: "34em" }}>
+        Good inputs lead to good outputs. Here is what is currently feeding my brain.
+      </p>
       <ul
         style={{
           margin: "0",

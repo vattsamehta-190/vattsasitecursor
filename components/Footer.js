@@ -11,11 +11,11 @@ export default function Footer() {
             lineHeight: "1.2",
           }}
         >
-          Come build something with me
+          Let&apos;s Connect
         </h2>
         <p style={{ margin: "0 0 28px", maxWidth: "34em", color: "#D5DEE0" }}>
-          Got a podcast idea, a board game that isn&apos;t Everdell, or a strong opinion about deadlift form?
-          I&apos;m in. I also answer to The Vattsanator.
+          Want to collaborate or swap ideas? I&apos;m prioritizing community and connection right now, so
+          I&apos;m just a quick reply away.
         </p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 32px", fontWeight: "700" }}>
           <a href="mailto:VattsaMehta@gmail.com" style={{ padding: "10px 0", color: "#FFFFFF" }}>
@@ -32,7 +32,7 @@ export default function Footer() {
           </a>
         </div>
         <p style={{ margin: "56px 0 0", fontSize: "16px", color: "#D5DEE0" }}>
-          © 2026 Vattsa Mehta. Built in Manhattan, between sets.
+          © 2026 Vattsa Mehta. Built with intent.
         </p>
       </div>
     </footer>

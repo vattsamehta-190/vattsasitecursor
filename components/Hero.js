@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
+import { MapPin } from "lucide-react";
 
 export default function Hero() {
   return (
@@ -14,6 +16,24 @@ export default function Hero() {
       }}
     >
       <div style={{ flex: "1 1 340px", minWidth: "0" }}>
+        <p
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "8px",
+            margin: "0 0 28px",
+            padding: "8px 16px",
+            borderRadius: "999px",
+            background: "#F2EBE0",
+            color: "#6B5D49",
+            fontSize: "13px",
+            fontWeight: 700,
+            letterSpacing: "0.1em",
+            textTransform: "uppercase",
+          }}
+        >
+          <MapPin size={14} aria-hidden="true" /> Building in Manhattan, New York
+        </p>
         <h1
           style={{
             margin: "0 0 24px",
@@ -24,19 +44,15 @@ export default function Hero() {
             letterSpacing: "-0.01em",
           }}
         >
-          I build things. Some of them are <em style={{ color: "#B84A30" }}>deadlifts.</em>
+          Consultant, creator, and <em style={{ color: "#B84A30" }}>builder.</em>
         </h1>
-        <p style={{ margin: "0 0 16px", maxWidth: "34em", fontSize: "20px" }}>
-          Hi, I&apos;m Vattsa. By day I&apos;m a consultant in New York, helping banks fix how they lend.
-          Before 8am, I&apos;m usually arguing with a barbell.
-        </p>
-        <p style={{ margin: "0 0 32px", maxWidth: "34em", fontSize: "20px" }}>
-          This is where I keep the receipts: what I&apos;m lifting, what I&apos;m making, and how much ice
-          cream was involved.
+        <p style={{ margin: "0 0 32px", maxWidth: "32em", fontSize: "20px" }}>
+          I live by the values of exploration, iteration, and connection. I love building decks that persuade,
+          products that ship, and content that helps people level up.
         </p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
-          <a
-            href="#lifts"
+          <Link
+            href="/journal/november-2026"
             style={{
               padding: "14px 26px",
               borderRadius: "999px",
@@ -46,8 +62,8 @@ export default function Hero() {
               textDecoration: "none",
             }}
           >
-            See the numbers
-          </a>
+            Read the Journal
+          </Link>
           <a
             href="mailto:VattsaMehta@gmail.com"
             style={{
@@ -58,7 +74,7 @@ export default function Hero() {
               textDecoration: "none",
             }}
           >
-            Say hi
+            Get in Touch
           </a>
         </div>
       </div>

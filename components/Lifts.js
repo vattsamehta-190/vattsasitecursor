@@ -144,7 +144,7 @@ export default function Lifts() {
             color: "#D5DEE0",
           }}
         >
-          <span>Zero, sitting on the couch</span>
+          <span>0</span>
           <span>{goal}</span>
         </div>
 

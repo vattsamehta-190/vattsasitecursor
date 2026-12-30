@@ -46,7 +46,7 @@ export const moments = [
     when: "December 2026",
     text: "Missed 90 on the bench ten days before the meet. Made it when it counted.",
   },
-  { when: "September 2026", text: "Four flights, zero books. The books came along for the ride." },
+  { when: "September 2026", text: "Four flights. Zero books finished." },
 ];
 
 export const monthly = {

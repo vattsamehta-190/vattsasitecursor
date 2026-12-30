@@ -42,8 +42,8 @@ export default function Builds() {
             Gals Getting Rich
           </h3>
           <p style={{ margin: "0 0 24px", maxWidth: "32em" }}>
-            My podcast about money, careers and side hustles. It&apos;s the group chat where someone finally
-            explains the 401(k), and nobody makes you feel dumb for asking.
+            Candid, upbeat conversations about money, careers, side hustles, and leveling up — served with
+            humor and practical takeaways.
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 28px", fontWeight: "700" }}>
             <a href="https://open.spotify.com/show/6NZO8HHBoBON5xIXZs9xMm" style={{ padding: "10px 0" }}>
@@ -113,9 +113,7 @@ export default function Builds() {
           <h3 style={{ flex: "1 1 260px", margin: "0", fontSize: "22px", lineHeight: "1.35" }}>
             This website
           </h3>
-          <p style={{ flex: "2 1 340px", margin: "0" }}>
-            Version who&apos;s counting. It went quiet for a while. We&apos;re back.
-          </p>
+          <p style={{ flex: "2 1 340px", margin: "0" }}>It went quiet for a while. Now it&apos;s back.</p>
         </div>
       </div>
     </section>
