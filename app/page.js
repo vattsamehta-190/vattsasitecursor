@@ -1,5 +1,6 @@
 import Builds from "@/components/Builds";
 import Footer from "@/components/Footer";
+import FunCalendar from "@/components/FunCalendar";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import JournalTeaser from "@/components/JournalTeaser";
@@ -21,6 +22,7 @@ export default function Home() {
         <Builds />
         <Lever />
         <Numbers />
+        <FunCalendar />
         <JournalTeaser />
         <Memory />
         <Reading />

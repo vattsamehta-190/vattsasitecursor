@@ -75,6 +75,15 @@ export const training = {
   ],
 };
 
+// One fun thing a day. Kinds: mile, lift, swim, fun. The note is optional, for example:
+// 1: { kind: "fun", note: "Tried pistachio." },
+export const funCalendar = {
+  year: 2027,
+  month: 1,
+  startNote: "Starts January 1",
+  days: {},
+};
+
 export const reading = [
   { title: "Super Nintendo", by: "Keza MacDonald", kind: "book" },
   { title: "They Can't Kill Us Until They Kill Us", by: "Hanif Abdurraqib", kind: "book" },
