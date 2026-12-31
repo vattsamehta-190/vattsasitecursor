@@ -86,7 +86,7 @@ input[type=color]{padding:4px;cursor:pointer}input:not([type=checkbox]),select,t
 <div class="row"><button class="go" id="save">Save</button><button type="button" id="style">Build a look with it</button><button type="button" id="del">Delete</button><button type="button" id="close">Close</button></div></form></dialog>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const OCC=['Weekend','Office','Dressy','Festive','Gym','Outdoors'],TEMP=['Hot','Mild','Cold'],V=['All','Keep','Restyle','Tailor','Undecided','Let go'];
+const OCC=['Weekend','Office','Dressy','Festive','Gym','Outdoors','Lounge'],TEMP=['Hot','Mild','Cold'],V=['All','Keep','Restyle','Tailor','Undecided','Let go'];
 let db,assets,sample,items=[],wears=[],occ='Weekend',temp='Mild',filt='All',pin=null,cur={},ranked=[],at=0,edit=null,lastWear=null,ready=false,pre=null,v3=null,photos=false,dir=1;
 const src=p=>/^[\w-]+$/.test(p.asset||'')?(window.closetBlob||'/_blob/')+p.asset:/^[a-z0-9]+\.jpg$/.test(p.photo||'')?p.photo:'';
 const pic=(p,a)=>src(p)?`<img src="${src(p)}" alt="${esc(a)}">`:'<div class="ph"></div>';
