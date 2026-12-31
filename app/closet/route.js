@@ -39,7 +39,13 @@ const db={collection:l=>({onSnapshot(ok,bad){lists[l].push([ok,bad]);if(state)te
 doc:path=>({set:data=>send({op:"set",path,data}),update:data=>send({op:"update",path,data}),delete:()=>send({op:"delete",path})})};
 const assets={async upload(blob){const r=await fetch("/closet/photo",{method:"POST",headers:{"content-type":blob.type},body:blob});if(!r.ok)throw new Error("photo "+r.status);return r.json()}};
 window.claude={use:async n=>n==="db"?db:n==="assets"?assets:null};
-window.closetWeather=async at=>{const r=await fetch("/closet/weather"+(at?"?lat="+at[0].toFixed(2)+"&lon="+at[1].toFixed(2):""),{cache:"no-store"});if(!r.ok)throw new Error("weather "+r.status);return r.json()};
+const sky={0:"clear",1:"partly cloudy",2:"partly cloudy",3:"cloudy",45:"foggy",48:"foggy",51:"drizzly",53:"drizzly",55:"drizzly",56:"drizzly",57:"drizzly",61:"rainy",63:"rainy",65:"rainy",66:"rainy",67:"rainy",80:"rainy",81:"rainy",82:"rainy",71:"snowy",73:"snowy",75:"snowy",77:"snowy",85:"snowy",86:"snowy",95:"stormy",96:"stormy",99:"stormy"};
+// Open-Meteo is free for personal use and needs no key. Coordinates are rounded to about a kilometre.
+window.closetWeather=async at=>{let spot={lat:at?.[0],lon:at?.[1],place:"your location"};if(!at){const r=await fetch("/closet/place",{cache:"no-store"});if(!r.ok)throw new Error("place "+r.status);spot=await r.json()}
+const q=new URLSearchParams({latitude:spot.lat.toFixed(2),longitude:spot.lon.toFixed(2),current:"temperature_2m,apparent_temperature,weather_code",daily:"temperature_2m_max,temperature_2m_min,precipitation_probability_max",temperature_unit:"fahrenheit",timezone:"auto",forecast_days:"1"});
+const r=await fetch("https://api.open-meteo.com/v1/forecast?"+q,{referrerPolicy:"no-referrer",signal:AbortSignal.timeout?.(8000)});if(!r.ok)throw new Error("weather "+r.status);const{current:c,daily:d}=await r.json();
+const w={place:spot.place,now:c.temperature_2m,feels:c.apparent_temperature,high:d.temperature_2m_max[0],low:d.temperature_2m_min[0],rain:d.precipitation_probability_max[0]??0,words:sky[c.weather_code]??"mixed skies"};
+if(![w.now,w.feels,w.high,w.low].every(Number.isFinite))throw new Error("weather incomplete");return w};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&state)pull()});
 }</script>`;
 const exit = `<form method="post" action="/closet/logout" class="band"><div class="in"><button>Lock the closet</button></div></form>`;

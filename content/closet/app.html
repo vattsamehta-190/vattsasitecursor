@@ -145,7 +145,7 @@ function rank(){const pp=by(pin),L=[];
 const good=()=>{const g=ranked.filter(o=>!judge(o).off),f=g.filter(o=>judge(o).r>=52);return f.length?f:g.length?g:ranked},sig=o=>SL.map(s=>o[s]||'').join();
 const today=()=>{const d=new Date;return[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')};
 /* one steady pick per day, occasion and weather */
-function daily(){rank();idea=false;shown.clear();const g=good();cur={};if(!g.length)return;const key=[today(),occ,temp].join('|'),was=pin?null:keep.get('day'),old=was?.key===key&&was.look;
+function daily(){rank();idea=false;shown.clear();const g=good();cur={};if(!g.length)return;const key=[today(),occ,temp,sky?.rain>=50&&!manual?'wet':'dry'].join('|'),was=pin?null:keep.get('day'),old=was?.key===key&&was.look;
  if(old&&Object.values(old).every(i=>by(i)&&by(i).verdict!=='Let go'))cur={...old};
  else{const top=judge(g[0]).k,close=g.filter(o=>judge(o).k>top-9).slice(0,6);let h=7;for(const c of key)h=(h*31+c.charCodeAt(0))>>>0;cur={...close[pin?0:h%close.length]};if(!pin)keep.set('day',{key,look:cur})}
  shown.add(sig(cur))}
@@ -153,7 +153,7 @@ function inspire(){let g=good().filter(o=>!shown.has(sig(o)));if(!g.length){show
  past=[cur,...past].slice(0,3);const like=o=>past.reduce((s,q,i)=>s+Object.values(o).filter(x=>x!==pin&&Object.values(q).includes(x)).length*(5-i*1.5),0);g=g.map((o,i)=>[i*.7+like(o)+Math.random()*4,o]).sort((a,b)=>a[0]-b[0]);cur={...g[0][1]};shown.add(sig(cur));idea=true;dir=1;return true}
 const headline=o=>{const n=i=>by(i)?.name,L=[o.layer||o.top,o.dress,o.bottom].filter(Boolean).slice(0,2).map(n);return L.join(' + ')};
 const press=(id,list,v)=>$(id).innerHTML=list.map(x=>`<button aria-pressed="${x===v}" data-x="${x}">${x}</button>`).join('');
-function drawSky(){const w=$('sky');if(!sky){w.hidden=!window.closetWeather;return}w.hidden=false;$('skytext').textContent=Math.round(sky.now)+'° and '+sky.words+' in '+sky.place+'. High '+Math.round(sky.high)+'°, low '+Math.round(sky.low)+'°'+(sky.rain>=30?', '+sky.rain+'% chance of rain':'')+'.';$('auto').hidden=!manual;$('exact').hidden=sky.exact}
+function drawSky(){const w=$('sky');if(!sky){w.hidden=!window.closetWeather;return}w.hidden=false;$('skytext').textContent=Math.round(sky.now)+'° and '+sky.words+(sky.exact?' where you are.':' in '+sky.place+'.')+' High '+Math.round(sky.high)+'°, low '+Math.round(sky.low)+'°'+(sky.rain>=30?', '+sky.rain+'% chance of rain':'')+'.';$('auto').hidden=!manual;$('exact').hidden=sky.exact}
 function drawLook(){press('occ',OCC,occ);press('temp',TEMP,temp);drawSky();if(!ready)return;
  const P=parts(cur);$('stage').hidden=!P.length;$('load').hidden=!!P.length;
  if(!P.length){$('load').textContent=items.length?'Add at least one top and one bottom, or a dress, to get a look.':'Your closet is empty. Add a piece to start.';return}
