@@ -137,11 +137,17 @@ export default function Builds() {
           }}
         >
           <h3 style={{ flex: "1 1 260px", margin: "0", fontSize: "22px", lineHeight: "1.35" }}>
-            AI closet <span style={{ fontWeight: "500", fontSize: "17px", color: "#5A6D74" }}>(up next)</span>
+            AI closet <span style={{ fontWeight: "500", fontSize: "17px", color: "#5A6D74" }}>(private)</span>
           </h3>
-          <p style={{ flex: "2 1 340px", margin: "0" }}>
-            Everything I own, catalogued, so a computer can tell me I already have that sweater.
-          </p>
+          <div style={{ flex: "2 1 340px" }}>
+            <p style={{ margin: "0" }}>
+              Everything I own, catalogued, so a computer can tell me I already have that sweater.
+            </p>
+            {/* Not a page component, so a plain link: /closet asks for a password first. */}
+            <a href="/closet" style={{ display: "inline-block", padding: "10px 0", fontWeight: "700" }}>
+              Open the closet (password needed)
+            </a>
+          </div>
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 32px", padding: "28px 0" }}>
           <h3 style={{ flex: "1 1 260px", margin: "0", fontSize: "22px", lineHeight: "1.35" }}>
