@@ -3,6 +3,9 @@ window.closet3d=function(host){
 const T=THREE,PI=Math.PI,S=Math.sin,C=Math.cos,cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,sm=t=>{t=cl(t);return t*t*(3-2*t)};
 const gl=new T.WebGLRenderer({antialias:true,alpha:true});gl.setPixelRatio(Math.min(devicePixelRatio||1,2));gl.outputEncoding=T.sRGBEncoding;gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFSoftShadowMap;host.appendChild(gl.domElement);
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(27,1,2,12),root=new T.Group();scene.add(root);
+/* The body below is drawn 168 cm tall with a 32.6 in bust and 25.5 in waist. Scale it to the wearer; hems were placed from photos of the wearer, so they scale too. */
+const FIT={height:156.2/168.1,girth:.982};root.scale.set(FIT.girth,FIT.height,FIT.girth);
+
 scene.add(new T.HemisphereLight(0xffffff,0x7f8b9c,.6));
 const key=new T.DirectionalLight(0xfff3e4,.62);key.position.set(-1.6,2.9,2.6);key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-1.2,right:1.2,top:1.6,bottom:-1.2,near:.5,far:7});key.shadow.bias=-.0006;key.shadow.normalBias=.012;scene.add(key);
 const rim=new T.DirectionalLight(0xbcd9ff,.35);rim.position.set(2,1.6,-2.4);scene.add(rim);
@@ -105,8 +108,9 @@ function bottomMesh(p){const g=new T.Group(),col=p.color,det=p.detail,sh=p.shape
  const legT=s=>canvas(1024,1024,col,(x,w,h)=>{speck(x,w,h,14000,[shade(col,.12),shade(col,-.1)],2);if(jeans)fadeLeg(x,w,h,col);if(det==='crease'){x.fillStyle=shade(col,.13);x.fillRect(510,0,4,h);x.fillStyle=shade(col,-.3);x.fillRect(515,0,3,h)}if(det==='linen'){x.strokeStyle=shade(col,-.12);x.lineWidth=2;for(let i=0;i<150;i++){const X=rnd()*w,Y=rnd()*h;x.beginPath();x.moveTo(X,Y);x.quadraticCurveTo(X+30,Y+(rnd()-.5)*24,X+50+rnd()*70,Y+(rnd()-.5)*30);x.stroke()}}if(det==='embroidery'){x.save();if(s<0){x.translate(w,0);x.scale(-1,1)}flowers(x,w,h,'#17213f');x.restore()}x.fillStyle=shade(col,-.22);x.fillRect(0,h-22,w,3);for(const q of[.25,.75])x.fillRect(q*w,0,3,h)});
  const hip=y=>{const b=body(y),d=mix(.012,sh==='fitted'?.012:.02,sm((1.04-y)/.15));return[b[0]+d,b[1]+d,b[2]]};
  g.add(mesh(loft({top:1.05,hem:a=>.755+.05*Math.min(1,Math.abs(S(a))*1.5),at:hip,u:96,v:30,fold:(a,y,t)=>sh==='short'?.0032*S(a*24)*Math.exp(-t*4)+.002*S(a*8+y*40):.0015*S(a*8+y*30)*t}),cloth(hipT,k)));
- const lp=y=>{const t=cl((.86-y)/(.86-hem)),b=LEG(Math.max(y,.5)),d=mix(.004,end,sm(t*2.2));return sh==='full'||sh==='loose'?[mix(.084,.074+end*.95,sm(t*3)),mix(.1,.08+end*.98,sm(t*3)),mix(b[2],0,t)]:[...(()=>{const q=LEG(y);return[q[0]+d,q[1]+d,q[2]]})()]};
+ const jog=det==='jogger';const lp=y=>{if(jog){const q=LEG(y),d=mix(.006,.024,sm((.86-y)/.2))-.008*sm((.3-y)/.18);return[q[0]+d,q[1]+d,q[2]]}const t=cl((.86-y)/(.86-hem)),b=LEG(Math.max(y,.5)),d=mix(.004,end,sm(t*2.2));return sh==='full'||sh==='loose'?[mix(.084,.074+end*.95,sm(t*3)),mix(.1,.08+end*.98,sm(t*3)),mix(b[2],0,t)]:[...(()=>{const q=LEG(y);return[q[0]+d,q[1]+d,q[2]]})()]};
  for(const s of[-1,1])g.add(mesh(loft({top:.86,hem,at:lp,cx:y=>{const x=legX(s)(y);return sh==='full'?x+s*.012*cl((.86-y)/.5):x},u:80,v:70,fold:(a,y,t)=>(sh==='fitted'?.0015:.0042)*S(a*(sh==='full'?6:5)+y*9)*sm(t*1.5)+.002*S(y*34+a*2)*(1-t)}),cloth(legT(s),k)));
+ if(jog){const rb=cloth(shade(col,-.08),'rib',.004),cd=cloth(shade(col,.22));for(const s of[-1,1]){g.add(mesh(loft({top:.155,hem:.085,at:grow(.009,LEG),cx:legX(s),u:36,v:8}),rb));const pts=[[s*.012,1.025,.112],[s*.02,.97,.13],[s*.016,.9,.143],[s*.024,s>0?.8:.83,.146]].map(v=>new T.Vector3(...v));g.add(mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),24,.0032,8),cd))}}
  g.children[0].castShadow=false;g.add(ring(1.012,body,.0165,.04,cloth(shade(col,-.05),sh==='short'?'rib':k,sh==='short'?.004:.0016)));
  if(det==='embroidery'||jeans){const b=mesh(new T.SphereGeometry(.009,18,12),new T.MeshStandardMaterial({color:0xb9b9b9,roughness:.3,metalness:.7}));b.scale.z=.5;b.position.set(0,1.032,.109);g.add(b)}return g}
 function shoes(p){const g=new T.Group(),run=p.detail==='runner',m=cloth(p.color),so=cloth(run?'#d8d2c6':'#f2efe9'),ac=cloth('#d9622f'),k=cloth('#22252b');for(const s of[-1,1]){const X=s*.073,el=(mt,a,b,c,y,z)=>{const o=mesh(new T.SphereGeometry(1,28,18),mt);o.scale.set(a,b,c);o.position.set(X,y,z);g.add(o);return o};el(m,.044,.044,.106,.046,.042);
@@ -126,7 +130,7 @@ const AWAY={hat:[0,.24],top:[-.55,.1],under:[-.55,.2],layer:[-1.1,.1],dress:[.58
 function size(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;gl.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();kick()}
 function frame(){busy=0;let go=false;const step=(a,b,k)=>Math.abs(b-a)<.001?b:(go=true,still?b:a+(b-a)*k);spin=step(spin,want,.16);open=step(open,openT,.12);root.rotation.y=spin;
  for(const s in worn){const w=worn[s];w.t=step(w.t,1,.13);const e=(1-w.t),[ax,ay]=AWAY[s],c=C(spin),n=S(spin),x=ax*open+w.from*e*1.3;w.g.position.set(x*c,ay*open,x*n);w.g.rotation.y=0}
- const need=mix(.92,Math.max(1.7,...Object.keys(worn).map(k=>2*Math.abs(AWAY[k][0])+.66)),open),up=worn.hat?mix(.1,.3,open):0,tan=Math.tan(27*PI/360);dist=Math.max((1.86+up)/(2*tan),need/(2*tan*cam.aspect))+.25;cam.position.set(0,1.0+up/2,dist);cam.lookAt(0,.845+up/2,0);gl.render(scene,cam);if(go)kick()}
+ const need=mix(.92,Math.max(1.7,...Object.keys(worn).map(k=>2*Math.abs(AWAY[k][0])+.66)),open),up=worn.hat?mix(.1,.3,open):0,tan=Math.tan(27*PI/360);dist=Math.max((1.75+up)/(2*tan),need/(2*tan*cam.aspect))+.25;cam.position.set(0,.93+up/2,dist);cam.lookAt(0,.785+up/2,0);gl.render(scene,cam);if(go)kick()}
 const kick=()=>{if(!busy)busy=requestAnimationFrame(frame)};
 let drag=null;const cv=gl.domElement;cv.style.cssText='width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab';
 cv.onpointerdown=e=>{drag=[e.clientX,want];cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(drag){want=drag[1]+(e.clientX-drag[0])*.011;kick()}};cv.onpointerup=cv.onpointercancel=()=>drag=null;
