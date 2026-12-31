@@ -39,6 +39,7 @@ const db={collection:l=>({onSnapshot(ok,bad){lists[l].push([ok,bad]);if(state)te
 doc:path=>({set:data=>send({op:"set",path,data}),update:data=>send({op:"update",path,data}),delete:()=>send({op:"delete",path})})};
 const assets={async upload(blob){const r=await fetch("/closet/photo",{method:"POST",headers:{"content-type":blob.type},body:blob});if(!r.ok)throw new Error("photo "+r.status);return r.json()}};
 window.claude={use:async n=>n==="db"?db:n==="assets"?assets:null};
+window.closetWeather=async at=>{const r=await fetch("/closet/weather"+(at?"?lat="+at[0].toFixed(2)+"&lon="+at[1].toFixed(2):""),{cache:"no-store"});if(!r.ok)throw new Error("weather "+r.status);return r.json()};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&state)pull()});
 }</script>`;
 const exit = `<form method="post" action="/closet/logout" class="band"><div class="in"><button>Lock the closet</button></div></form>`;
