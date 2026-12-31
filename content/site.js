@@ -2,6 +2,21 @@
 
 export const email = "VattsaMehta@gmail.com";
 
+// Shown at the top of the site until the phone sends a city.
+export const homeCity = "New York";
+
+// The words that roll through "I am a ..." at the bottom.
+export const whoWords = ["consultant", "creator", "builder", "podcast host", "lifter", "board game person"];
+
+export const latestUpdate = {
+  month: "November 2026",
+  href: "/journal/november-2026",
+  quote: "Wanting to be stronger is a mood.",
+  quoteEnd: "Signing up is a plan.",
+  about:
+    "I registered for a lifting meet before I felt ready. I write one of these on the first of every month: what worked, what didn't, what I'm trying next.",
+};
+
 export const lifting = {
   goal: 495,
   source: "Best lifts from Lift Off NYC, 2026.",
@@ -12,7 +27,8 @@ export const lifting = {
   ],
 };
 
-// "lie" is the position of the false claim, counting from 0.
+// Five rounds of two truths and a lie. "lie" is the position of the false claim, counting
+// from 0. "truth" is what shows once someone has picked.
 export const quizRounds = [
   {
     claims: [
@@ -21,6 +37,7 @@ export const quizRounds = [
       "I went nine for nine at my lifting meet.",
     ],
     lie: 1,
+    truth: "I squat 160 and bench 90. It isn't close.",
   },
   {
     claims: [
@@ -29,14 +46,38 @@ export const quizRounds = [
       "I had one ice cream flavor all October.",
     ],
     lie: 0,
+    truth: "I finished one book.",
   },
   {
-    claims: ["I swim on Sundays.", "I own a board game about birds.", "Everdell is my favorite board game."],
+    claims: [
+      "I trained 16 times in November.",
+      "I missed 90 on the bench ten days before my meet.",
+      "I averaged 12,000 steps a day in November.",
+    ],
     lie: 2,
+    truth: "It was 6,170. The lifting was real, the walking less so.",
+  },
+  {
+    claims: [
+      "I swim on Sundays.",
+      "Everdell is my favorite board game.",
+      "I own a board game about birds.",
+    ],
+    lie: 1,
+    truth: "Everdell is beautiful and slow. Wingspan is the one about birds.",
+  },
+  {
+    claims: [
+      "My three best lifts add up to 500 pounds.",
+      "I took four flights in September and finished zero books.",
+      "I'm still thinking about a dinner in Philadelphia.",
+    ],
+    lie: 0,
+    truth: "430 so far. I'm working on it.",
   },
 ];
 
-// What comes out of the lever.
+// What comes out of the lever. The lever is off the homepage for now (components/Lever.js).
 export const moments = [
   { when: "April 2026", text: "Manager at 10am. Gymnast by 6pm." },
   { when: "March 2026", text: "69 workout minutes a day, and four flavors of ice cream. Balance." },

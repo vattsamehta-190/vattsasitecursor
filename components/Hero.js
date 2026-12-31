@@ -1,14 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { MapPin } from "lucide-react";
 
 export default function Hero() {
+
   return (
     <section
       style={{
         maxWidth: "1120px",
         margin: "0 auto",
-        padding: "48px 24px 64px",
+        padding: "72px 24px 64px",
         display: "flex",
         flexWrap: "wrap",
         alignItems: "center",
@@ -16,25 +16,7 @@ export default function Hero() {
       }}
     >
       <div style={{ flex: "1 1 340px", minWidth: "0" }}>
-        <p
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "8px",
-            margin: "0 0 28px",
-            padding: "8px 16px",
-            borderRadius: "999px",
-            background: "#F2EBE0",
-            color: "#6B5D49",
-            fontSize: "13px",
-            fontWeight: 700,
-            letterSpacing: "0.1em",
-            textTransform: "uppercase",
-          }}
-        >
-          <MapPin size={14} aria-hidden="true" /> Building in Manhattan, New York
-        </p>
-        <h1
+        <h2
           style={{
             margin: "0 0 24px",
             fontFamily: "var(--font-serif), serif",
@@ -45,7 +27,7 @@ export default function Hero() {
           }}
         >
           Consultant, creator, and <em style={{ color: "#B84A30" }}>builder.</em>
-        </h1>
+        </h2>
         <p style={{ margin: "0 0 32px", maxWidth: "32em", fontSize: "20px" }}>
           I live by the values of exploration, iteration, and connection. I love building decks that persuade,
           products that ship, and content that helps people level up.

@@ -1,6 +1,9 @@
 import Image from "next/image";
+import { lifting } from "@/content/site";
 
 export default function Builds() {
+  const total = lifting.lifts.reduce((sum, lift) => sum + lift.pounds, 0);
+
   return (
     <section id="builds" style={{ maxWidth: "1120px", margin: "0 auto", padding: "96px 24px" }}>
       <h2
@@ -12,10 +15,10 @@ export default function Builds() {
           lineHeight: "1.2",
         }}
       >
-        Things I&apos;m building
+        What I&apos;ve been making
       </h2>
       <p style={{ margin: "0 0 40px", maxWidth: "34em" }}>
-        At various stages of done. Mostly &quot;almost&quot;.
+        A few experiments, in public, at various stages of done.
       </p>
 
       <div
@@ -75,24 +78,55 @@ export default function Builds() {
         </div>
       </div>
 
-      <div style={{ marginTop: "24px" }}>
-        <div
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            gap: "4px 32px",
-            padding: "28px 0",
-            borderBottom: "1px solid #D9CFBF",
-          }}
-        >
-          <h3 style={{ flex: "1 1 260px", margin: "0", fontSize: "22px", lineHeight: "1.35" }}>
-            Lift Swim Repeat
+      <div
+        style={{
+          marginTop: "24px",
+          display: "flex",
+          flexWrap: "wrap",
+          alignItems: "center",
+          gap: "32px 56px",
+          padding: "clamp(28px, 4vw, 48px)",
+          borderRadius: "32px",
+          background: "#DCE4D8",
+        }}
+      >
+        <div style={{ flex: "1 1 320px", minWidth: "0" }}>
+          <h3
+            style={{
+              margin: "0 0 12px",
+              fontFamily: "var(--font-serif), serif",
+              fontSize: "29px",
+              lineHeight: "1.25",
+            }}
+          >
+            The lift tracker
           </h3>
-          <p style={{ flex: "2 1 340px", margin: "0" }}>
-            My own training tracker, for a week of Tone House, yoga, a Sunday swim, and one very specific
-            number.
+          <p style={{ margin: "0 0 24px", maxWidth: "32em" }}>
+            Squat, bench and deadlift, out in the open, on the way to one very specific number.
           </p>
+          <a href="#lifts" style={{ display: "inline-block", padding: "10px 0", fontWeight: "700" }}>
+            See the lifts
+          </a>
         </div>
+        <div style={{ flex: "0 1 240px", minWidth: "200px" }}>
+          <p style={{ margin: "0 0 12px", fontSize: "18px" }}>
+            <strong
+              style={{ fontFamily: "var(--font-serif), serif", fontSize: "56px", lineHeight: 1, marginRight: "8px" }}
+            >
+              {total}
+            </strong>
+            of {lifting.goal} lb
+          </p>
+          <div
+            aria-hidden="true"
+            style={{ height: "16px", borderRadius: "999px", background: "#FFFBF4", overflow: "hidden" }}
+          >
+            <div style={{ width: `${(total / lifting.goal) * 100}%`, height: "100%", background: "#B84A30" }} />
+          </div>
+        </div>
+      </div>
+
+      <div style={{ marginTop: "24px" }}>
         <div
           style={{
             display: "flex",

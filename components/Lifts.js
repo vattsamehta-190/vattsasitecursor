@@ -1,11 +1,7 @@
-"use client";
-
-import { Fragment, useState } from "react";
+import { Fragment } from "react";
 import { lifting } from "@/content/site";
 
 export default function Lifts() {
-  const [isPints, setIsPints] = useState(false);
-  const isPounds = !isPints;
   const { goal } = lifting;
   const total = lifting.lifts.reduce((sum, lift) => sum + lift.pounds, 0);
   const percent = Math.min(100, Math.round((total / goal) * 100));
@@ -15,16 +11,6 @@ export default function Lifts() {
     value: lift.pounds,
     width: `${(lift.pounds / heaviest) * 100}%`,
   }));
-  const unit = isPints ? "pints" : "lb";
-  const footnote = isPints
-    ? "Calling it a pound a pint. This is a lifting tracker, not a science fair."
-    : lifting.source;
-  const showPounds = () => setIsPints(false);
-  const showPints = () => setIsPints(true);
-  const poundsBg = isPounds ? "#FFFBF4" : "transparent";
-  const poundsInk = isPounds ? "#1E3A44" : "#FFFFFF";
-  const pintsBg = isPints ? "#FFFBF4" : "transparent";
-  const pintsInk = isPints ? "#1E3A44" : "#FFFFFF";
 
   return (
     <section id="lifts" style={{ background: "#1E3A44", color: "#FFFFFF" }}>
@@ -55,46 +41,6 @@ export default function Lifts() {
               attempts. Naturally, I decided that wasn&apos;t enough. The goal is 15% more by December 2027.
             </p>
           </div>
-          <div
-            role="group"
-            aria-label="Show weights in"
-            style={{ display: "flex", padding: "4px", borderRadius: "999px", background: "#2B4B57" }}
-          >
-            <button
-              type="button"
-              onClick={showPounds}
-              aria-pressed={isPounds}
-              style={{
-                minHeight: "44px",
-                padding: "0 20px",
-                border: "0",
-                borderRadius: "999px",
-                font: "700 16px var(--font-sans), sans-serif",
-                cursor: "pointer",
-                background: poundsBg,
-                color: poundsInk,
-              }}
-            >
-              Pounds
-            </button>
-            <button
-              type="button"
-              onClick={showPints}
-              aria-pressed={isPints}
-              style={{
-                minHeight: "44px",
-                padding: "0 20px",
-                border: "0",
-                borderRadius: "999px",
-                font: "700 16px var(--font-sans), sans-serif",
-                cursor: "pointer",
-                background: pintsBg,
-                color: pintsInk,
-              }}
-            >
-              Ice cream
-            </button>
-          </div>
         </div>
 
         <div
@@ -117,7 +63,7 @@ export default function Lifts() {
           >
             {total}{" "}
             <span style={{ fontFamily: "var(--font-sans), sans-serif", fontWeight: "500", fontSize: "22px" }}>
-              {unit} total
+              lb total
             </span>
           </div>
           <div style={{ fontWeight: "700", fontSize: "20px", color: "#F4A58E" }}>{goal - total} to go</div>
@@ -164,13 +110,13 @@ export default function Lifts() {
                   ></div>
                 </div>
                 <div style={{ flex: "0 0 100px", fontSize: "20px", textAlign: "right" }}>
-                  <strong>{lift.value}</strong> {unit}
+                  <strong>{lift.value}</strong> lb
                 </div>
               </div>
             </Fragment>
           ))}
         </div>
-        <p style={{ margin: "40px 0 0", fontSize: "16px", color: "#D5DEE0" }}>{footnote}</p>
+        <p style={{ margin: "40px 0 0", fontSize: "16px", color: "#D5DEE0" }}>{lifting.source}</p>
       </div>
     </section>
   );

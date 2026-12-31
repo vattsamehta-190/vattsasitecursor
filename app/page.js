@@ -4,28 +4,30 @@ import FunCalendar from "@/components/FunCalendar";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import JournalTeaser from "@/components/JournalTeaser";
-import Lever from "@/components/Lever";
 import Lifts from "@/components/Lifts";
 import Memory from "@/components/Memory";
 import Numbers from "@/components/Numbers";
 import Quiz from "@/components/Quiz";
 import Reading from "@/components/Reading";
+import WhereAmI from "@/components/WhereAmI";
+import Who from "@/components/Who";
 
 export default function Home() {
   return (
     <>
       <Header />
       <main id="top">
+        <WhereAmI />
         <Hero />
-        <Lifts />
-        <Quiz />
         <Builds />
-        <Lever />
+        <Lifts />
         <Numbers />
         <FunCalendar />
         <JournalTeaser />
+        <Quiz />
         <Memory />
         <Reading />
+        <Who />
       </main>
       <Footer />
     </>

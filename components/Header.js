@@ -27,19 +27,22 @@ export default function Header() {
       </Link>
       <nav
         aria-label="Main"
-        style={{ display: "flex", flexWrap: "wrap", gap: "0 28px", fontWeight: "500", fontSize: "17px" }}
+        style={{ display: "flex", flexWrap: "wrap", gap: "0 clamp(20px, 2.5vw, 28px)", fontWeight: "500", fontSize: "17px" }}
       >
+        <Link href="/#builds" style={{ padding: "10px 0", textDecoration: "none" }}>
+          Work
+        </Link>
         <Link href="/#lifts" style={{ padding: "10px 0", textDecoration: "none" }}>
           Lifts
-        </Link>
-        <Link href="/#builds" style={{ padding: "10px 0", textDecoration: "none" }}>
-          Builds
         </Link>
         <Link href="/#numbers" style={{ padding: "10px 0", textDecoration: "none" }}>
           Numbers
         </Link>
         <Link href="/#journal" style={{ padding: "10px 0", textDecoration: "none" }}>
           Journal
+        </Link>
+        <Link href="/#who" style={{ padding: "10px 0", textDecoration: "none" }}>
+          Who
         </Link>
       </nav>
     </header>
