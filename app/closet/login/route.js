@@ -4,7 +4,7 @@ const go = (note) =>
   new Response(null, { status: 303, headers: { location: note ? `/closet?note=${note}` : "/closet" } });
 
 export async function POST(request) {
-  if (!sameSite(request)) return go("wrong");
+  if (!sameSite(request)) return go("reload");
   const form = await request.formData().catch(() => null);
   const sent = form?.get("password");
   try {
@@ -12,7 +12,7 @@ export async function POST(request) {
   } catch {
     return go("down");
   }
-  if (typeof sent !== "string" || !passwordMatches(sent)) return go("wrong");
+  if (typeof sent !== "string" || !passwordMatches(sent.trim())) return go("wrong");
   const response = go();
   response.headers.append(
     "set-cookie",

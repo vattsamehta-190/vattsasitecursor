@@ -9,7 +9,8 @@ const headers = {
 };
 
 const NOTES = {
-  wrong: "That’s not it. Try again.",
+  wrong: "That password doesn’t match. Capital letters count, so tap Show to check it.",
+  reload: "Your browser blocked that. Reload the page in Safari or Chrome and try again.",
   wait: "Too many tries. Wait 15 minutes, then try again.",
   down: "The closet can’t be reached right now. Try again in a minute.",
 };
@@ -21,10 +22,11 @@ const door = (note) => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-
 main{width:min(420px,100%);background:#dce4d8;border-radius:32px;padding:clamp(28px,6vw,48px)}h1{font:700 32px/1.2 "Libre Baskerville",serif;margin:0 0 20px}
 label{display:block;font-weight:700;margin-bottom:6px}input,button{width:100%;min-height:52px;border-radius:999px;font:inherit;padding:0 22px}
 input{border:2px solid #1e3a44;background:#fffbf4;color:inherit}button{margin-top:14px;border:0;background:#b84a30;color:#fff;font-weight:700;cursor:pointer}
-:focus-visible{outline:3px solid #b84a30;outline-offset:3px}p{margin:14px 0 0}a{color:inherit}</style></head>
+:focus-visible{outline:3px solid #b84a30;outline-offset:3px}p{margin:14px 0 0}a{color:inherit}.show{display:flex;align-items:center;gap:10px;font-weight:400;margin:10px 0 0;min-height:44px}.show input{width:22px;min-height:22px;height:22px;accent-color:#b84a30}</style></head>
 <body><main><h1>The closet is locked</h1><form method="post" action="/closet/login"><label for="password">Password</label>
-<input id="password" name="password" type="password" autocomplete="current-password" autocapitalize="none" required autofocus><button>Open</button></form>
-<p role="status">${note}</p><p><a href="/">Back to the site</a></p></main></body></html>`;
+<input id="password" name="password" type="password" autocomplete="current-password" autocapitalize="none" required autofocus spellcheck="false" autocorrect="off">
+<label class="show"><input type="checkbox" id="show">Show password</label><button>Open</button></form>
+<p role="status">${note}</p><p><a href="/">Back to the site</a></p></main><script>document.getElementById("show").onchange=e=>{document.getElementById("password").type=e.target.checked?"text":"password"}</script></body></html>`;
 
 // Gives the app the same small storage interface it uses elsewhere, backed by this site.
 const bridge = `<base href="/closet/"><script>{
