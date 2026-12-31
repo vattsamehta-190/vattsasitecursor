@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { lifting } from "@/content/site";
 
 export default function Builds() {
@@ -143,10 +144,13 @@ export default function Builds() {
             <p style={{ margin: "0" }}>
               Everything I own, catalogued, so a computer can tell me I already have that sweater.
             </p>
-            {/* Not a page component, so a plain link: /closet asks for a password first. */}
-            <a href="/closet" style={{ display: "inline-block", padding: "10px 0", fontWeight: "700" }}>
+            <Link
+              href="/closet"
+              prefetch={false}
+              style={{ display: "inline-block", padding: "10px 0", fontWeight: "700" }}
+            >
               Open the closet (password needed)
-            </a>
+            </Link>
           </div>
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 32px", padding: "28px 0" }}>
