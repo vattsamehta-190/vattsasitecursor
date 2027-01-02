@@ -122,7 +122,9 @@ export const funCalendar = {
   year: 2027,
   month: 1,
   startNote: "Starts January 1",
-  days: {},
+  days: {
+    1: { kind: "fun" },
+  },
 };
 
 export const reading = [
