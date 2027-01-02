@@ -115,7 +115,7 @@ function judge(o){const P=parts(o),t=by(o.top),b=by(o.bottom),y=by(o.layer),d=by
   else{s+=5;why.push(b.shape==='short'?'Bare leg balances the looser top.':'A slim bottom balances the looser top.');tips.push('Half-tuck the front to show some waist.')}}
  const no=t&&b&&apart(t,b);if(no)why.unshift('You said not to pair these.');
  if(o.dress){s+=15;why.push('One piece, one clean line.')}
- if(y){const base=t?t.base:1;
+ if(y){const base=t?t.base||t.detail==='hoodie'&&y.rain:1;
   if(y.crop){s+=6;why.push('The cropped layer ends at your waist, so your legs look longer.')}
   if(base){s+=6;why.push(d?'The dress keeps a simple line under the layer.':'A plain base lets this layer stand out: '+y.name+'.')}else{s-=16;why.push('Two busy layers up top add bulk.')}
   if(temp==='Hot')s-=y.warmth==='Light'?4:14;if(temp==='Cold'&&y.warmth!=='Light')s+=8;if(temp==='Mild'&&!y.bold)s-=3}
@@ -132,7 +132,7 @@ function judge(o){const P=parts(o),t=by(o.top),b=by(o.bottom),y=by(o.layer),d=by
  if(temp==='Cold'&&wrap&&!o.coat)tips.unshift('It’s cold out, so finish with your '+wrap.name.toLowerCase()+'.');
  if(off.length)why.push(off.map(p=>p.name).join(' and ')+(off.length>1?' aren’t':' isn’t')+' tagged for '+occ.toLowerCase()+'.');
  if(chilly.length)tips.push(temp==='Cold'?chilly[0].name+(chilly.length>1?' and '+chilly[1].name:'')+(chilly.length>1?' are':' is')+' light for the cold.':chilly[0].name+' may be warm for today.');
- if(sky?.rain>=50&&!manual){const long=b?.cut==='skirt'||b?.shape==='full'||d&&d.shape!=='short';if(long){r-=20}tips.unshift('Rain is likely ('+sky.rain+'%), so bring an umbrella'+(long?' and watch the long hem.':'.'))}
+ if(sky?.rain>=50&&!manual){const long=b?.cut==='skirt'||b?.shape==='full'||d&&d.shape!=='short';if(long){r-=20}const dry=y?.rain?y:!o.coat&&of('layer').find(p=>p.rain&&(p.occasions||[]).includes(occ));if(y?.rain){r+=18;why.unshift('Rain is likely ('+sky.rain+'%), and this jacket is made for it.')}else tips.unshift('Rain is likely ('+sky.rain+'%), so '+(dry?'take your '+dry.name.toLowerCase():'bring an umbrella')+(long?' and watch the long hem.':'.'))}
  let k=r;for(const p of P){const w=worn(p.id);if(w.some(x=>days(x.at)<3))k-=12;if(!w.length)k+=2}
  return{r,k,no,off:off.length,why,tips:[...new Set(tips)].slice(0,3)}}
 function rank(){const pp=by(pin),L=[];
