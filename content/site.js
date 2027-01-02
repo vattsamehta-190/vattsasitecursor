@@ -123,7 +123,7 @@ export const funCalendar = {
   month: 1,
   startNote: "Starts January 1",
   days: {
-    1: { kind: "fun" },
+    1: { kind: "fun", note: "Flew somewhere sunny and hung out with family." },
   },
 };
 
