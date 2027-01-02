@@ -115,7 +115,7 @@ function judge(o){const P=parts(o),t=by(o.top),b=by(o.bottom),y=by(o.layer),d=by
   else{s+=5;why.push(b.shape==='short'?'Bare leg balances the looser top.':'A slim bottom balances the looser top.');tips.push('Half-tuck the front to show some waist.')}}
  const no=t&&b&&apart(t,b);if(no)why.unshift('You said not to pair these.');
  if(o.dress){s+=15;why.push('One piece, one clean line.')}
- if(y){const base=t?t.base||t.detail==='hoodie'&&y.rain:1;
+ if(y){const base=t?t.base||['hoodie','tee'].includes(t.detail)&&y.rain:1;
   if(y.crop){s+=6;why.push('The cropped layer ends at your waist, so your legs look longer.')}
   if(base){s+=6;why.push(d?'The dress keeps a simple line under the layer.':'A plain base lets this layer stand out: '+y.name+'.')}else{s-=16;why.push('Two busy layers up top add bulk.')}
   if(temp==='Hot')s-=y.warmth==='Light'?4:14;if(temp==='Cold'&&y.warmth!=='Light')s+=8;if(temp==='Mild'&&!y.bold)s-=3}
